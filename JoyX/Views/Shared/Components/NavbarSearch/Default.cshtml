@@ -1,0 +1,110 @@
+﻿@model List<UserCustom>
+
+<div class="navbar-search d-flex p-3">
+    <div class="p-1">
+        <i class="fa-solid fa-magnifying-glass text-black"></i>
+        <input class="" placeholder="Tìm kiếm" type="text" id="friendNameInput" oninput="searchFriends()" />
+    </div>
+    <a class="px-2 p-1" data-bs-toggle="modal" data-bs-target="#modalAddUser">
+        <i class="fa-solid fa-user-plus text-light "></i>
+    </a>
+    <a class="px-2 p-1" data-bs-toggle="modal" data-bs-target="#modalAddGroup">
+        <i class="fa-solid fa-users text-light "></i>
+    </a>
+</div>
+
+<!-- Modal AddUser -->
+<div class="modal fade" id="modalAddUser" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog w-25">
+        <form class="modal-content" method="post">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5 text-dark" id="exampleModalLabel">Thêm bạn</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group mb-3">
+                    <button class="btn btn-outline-secondary" type="button" id="button-addon1"><i class="fa-solid fa-phone"></i></button>
+                    <input type="text" id="numberPhone" name="numberPhone" class="form-control" placeholder="Số điện thoại" aria-label="Example text with button addon" aria-describedby="button-addon1">
+                </div>
+                <div>
+                    <div>Kết quả</div>
+                    <div id="list-user_search"></div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button id="searchButton" type="button" class="btn btn-primary">Tìm kiếm</button>
+            </div>
+        </form>
+    </div>
+</div>
+<hr />
+
+
+
+<!-- Modal AddGroup-->
+<div class="modal fade " id="modalAddGroup" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5 text-dark" id="staticBackdropLabel">Tạo nhóm</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" asp-controller="DanhBa" asp-action="CreateGroup" enctype="multipart/form-data">
+                <div class="d-flex align-items-center px-3 px-2 flex-grow-1 w-100">
+                    <div class="">
+                        <div class="avatar-upload">
+                            <div class="avatar-edit">
+                                <input type="file" id="imageUpload" name="UrlAvatarGroup" />
+                                <label for="imageUpload"></label>
+                            </div>
+                            <div class="avatar-preview">
+                                <div id="imagePreview" style="background-image: url(http://i.pravatar.cc/500?img=7);">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-100">
+                        <input class="border-0 p-3 form-control d-flex" placeholder="Nhập tên nhóm" name="GroupName" />
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="text-dark pb-1">Thêm bạn vào nhóm</div>
+                    <div class="">
+                        <ul class="">
+                            @if(Model.Count > 0)
+                            {
+                                @foreach (var i in Model)
+                                {
+                                    <li>
+                                        <a class="d-flex align-items-center px-3 py-1">
+                                            <input type="checkbox" value="@i?.Id" id="create-model-checkbox" name="MembersId" />
+                                            <div class="avatar-mess mx-3">
+                                                @if(i?.UrlAnhDaiDien != null)
+                                                {
+                                                    <img src="~/UpLoadFile/@i?.UrlAnhDaiDien" width="100%" height="100%" />
+                                                }else
+                                                {
+                                                    <img src="~/images/user-default.jpg" width="100%" height="100%" />
+                                                }
+                                            </div>
+                                            <div>@i?.HoTen</div>
+                                        </a>
+                                    </li>
+                                }
+                            }else
+                            {
+                                <li>Không có bạn bè!</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Tạo nhóm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

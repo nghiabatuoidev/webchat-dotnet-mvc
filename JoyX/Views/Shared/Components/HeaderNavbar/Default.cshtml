@@ -1,0 +1,109 @@
+﻿@model User
+<div class="col-1 sidebar-left">
+    <div class="d-flex flex-column justify-content-between h-100 w-100 align-items-center">
+        <div class="text-center">
+            <div class="sidebar-left_avatar mb-5 mt-3">
+                <a asp-controller="User" asp-action="Profile" asp-route-userId="@Model?.Id">
+                    @if (Model?.UrlAnhDaiDien != null)
+                    {
+                        <img src="~/UpLoadFile/@Model?.UrlAnhDaiDien" width="100%" height="100%" class="d-block" />
+                    }
+                    else
+                    {
+                        <img src="~/images/user-default.jpg" width="100%" height="100%" class="d-block" />
+                    }
+                </a>
+            </div>
+            <div class="sidebar-left_item">
+                <a asp-controller="Chat" asp-action="Chat" class="mb-4 w-100  d-block" title="Tin nhắn">
+
+                    <i id="notify-icon-tinnhan" class="fa-solid fa-message fs-2 notify-icon">
+
+                        @if (ViewBag.CountMessageNoRead > 0)
+                        {
+                            <div id="notify-icon-message-value">@ViewBag.CountMessageNoRead</div>
+                        }
+                    </i>
+                </a>
+            </div>
+            <div class="sidebar-left_item">
+                <a id="link-danhba" asp-controller="DanhBa" asp-action="Friend" class="mb-4  d-block" title="Danh bạ">
+                    @if (ViewBag.RequestAddFriends.Count > 0)
+                    {
+                        <i id="icon-notify-danhba" class="fa-solid fa-address-book fs-2 notify-icon" data-userId="@Model?.Id">
+                            <div id="notify-icon-danhba-value">@ViewBag.RequestAddFriends.Count</div>
+                        </i>
+                    }
+                    else
+                    {
+                        <i id="icon-notify-danhba" class="fa-solid fa-address-book fs-2 notify-icon" data-userId="@Model?.Id">
+                        </i>
+                    }
+                </a>
+            </div>
+            <div class="mb-4 sidebar-left_item" title="Thông báo" data-bs-toggle="modal" data-bs-target="#notificationUser">
+                <a>
+                    @if (ViewBag.CountLikeAndCommnetAllPostOfUser > 0)
+                    {
+                        <i class="fa-solid fa-bell fs-2 notify-icon" data-userId="@Model?.Id">
+                            <div id="notify-icon-baiviet-value">@ViewBag.CountLikeAndCommnetAllPostOfUser</div>
+                        </i>
+                    }
+                    else
+                    {
+                        <i class="fa-solid fa-bell fs-2 notify-icon"></i>
+                    }
+
+                </a>
+            </div>
+            @await Html.PartialAsync("Partials/_NotificationUserPartial", Model)
+            <div class="mb-4 sidebar-left_item" title="Bài viết">
+                <a asp-controller="HomePage" asp-action="Index">
+
+                    @if (ViewBag.CountPostNoRead > 0)
+                    {
+                        <i class="fa-solid fa-house fs-2 notify-icon" data-userId="@Model?.Id">
+                            <div id="notify-icon-baiviet-value">@ViewBag.CountPostNoRead</div>
+                        </i>
+                    }
+                    else
+                    {
+                        <i class="fa-solid fa-house fs-2 notify-icon" data-userId="@Model?.Id">
+
+                        </i>
+                    }
+                </a>
+            </div>
+            <div class="text-center mb-3">
+                <div class="">
+                    <div class="dropdown">
+                        <div class="dropdown-center">
+                            <button class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-gear fs-2 sidebar-left_item text-light"></i>
+                            </button>
+                            <ul class="dropdown-menu header-navbar_setting_list">
+                                <li>
+                                    <a class="dropdown-item" href="#" onclick="ToggleInforUser()">Thông tin tài khoản</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">Cài đặt</a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item text-danger" asp-controller="Account" asp-action="Logout">Đăng xuất</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        Thoát
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @await Component.InvokeAsync("HoSoUser", Model)
+    </div>
+</div>

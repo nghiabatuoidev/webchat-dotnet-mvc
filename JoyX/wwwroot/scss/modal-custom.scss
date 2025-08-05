@@ -1,0 +1,36 @@
+﻿//custom modal
+/* CSS cho modal */
+.custom-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    z-index: 100;
+}
+
+.custom-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.custom-modal-content {
+    height: 70vh;
+    overflow: auto;
+}
+
+.custom-modal-footer {
+}
+/* CSS cho nút đóng modal */
+.close {
+    float: right;
+    cursor: pointer;
+    font-size: 30px;
+
+    &:hover {
+        opacity: 0.6;
+    }
+}

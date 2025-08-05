@@ -1,0 +1,29 @@
+﻿<!-- Modal -->
+<div class="modal fade" id="createReel" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Đăng tin</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" asp-controller="Reel" asp-action="CreateReel" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div id="modal-create-reel-main" class="w-100 bg-dark my-2 profile-create-post-img rounded-3">
+                        <div id="modal-create-reel-imgUpload"></div>
+                        <div class="modal-create-reel-tool text-center">
+                            <label for="modal-create-reel-input-img" class="btn bg-transparent border-0">
+                                <i class="fa-regular fa-square-plus fs-1"></i>
+                            </label>
+                            <input type="file" class="d-none" id="modal-create-reel-input-img" name="Image" multiple  required/>
+                            <div>Thêm ảnh/video</div>
+                        </div>  
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Đăng</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

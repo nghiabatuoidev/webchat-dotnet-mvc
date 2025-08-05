@@ -1,0 +1,100 @@
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+@model List<ConversationInfoViewModel>
+@{
+    var userId = HttpContextAccessor.HttpContext?.Session.GetString("UserId");
+    List<Message> messages = new List<Message>();
+    if (ViewBag.Messages.Count > 0)
+    {
+        messages = ViewBag.Messages;
+    }
+
+}
+<div id="message-list-user">
+    @if (Model != null)
+    {
+        @foreach (var item in Model)
+        {
+            @if(!item.NewMessage!.UserDeleted!.Contains(userId!))
+            {
+                <a asp-controller="Chat" asp-action="Chat" asp-route-idReceiver="@item?.ReceiverId" class="list-message_desciption d-flex align-items-center py-2 w-100 px-3 d-block" data-roomId="@item?.ConversationId">
+                    <div class="avatar-mess ">
+                        @if (item?.UrlAvatar == null)
+                        {
+                            @if(item?.Type == "Group")
+                            {
+                                <img src="~/images/group-default.jpg" width="100%" height="100%" />
+                            }else
+                            {
+                                <img src="~/images/user-default.jpg" width="100%" height="100%" />
+                            }
+                        }
+                        else
+                        {
+                            <img src="~/UpLoadFile/@item?.UrlAvatar" width="100%" height="100%" />
+                        }
+                    </div>
+                    <div class="px-3 d-flex align-items-center justify-content-between w-100">
+                        <div>
+                            <div class="d-flex">
+                                <strong class="px-1">@item?.Name</strong>
+                                @if (item?.Role == "Admin")
+                                {
+                                    <svg viewBox="0 0 12 13" width="16" height="16" fill="#0866ff" title="Tài khoản đã xác minh" class="mt-1 mx-1"><title>Tài khoản đã xác minh</title><g fill-rule="evenodd" transform="translate(-98 -917)"><path d="m106.853 922.354-3.5 3.5a.499.499 0 0 1-.706 0l-1.5-1.5a.5.5 0 1 1 .706-.708l1.147 1.147 3.147-3.147a.5.5 0 1 1 .706.708m3.078 2.295-.589-1.149.588-1.15a.633.633 0 0 0-.219-.82l-1.085-.7-.065-1.287a.627.627 0 0 0-.6-.603l-1.29-.066-.703-1.087a.636.636 0 0 0-.82-.217l-1.148.588-1.15-.588a.631.631 0 0 0-.82.22l-.701 1.085-1.289.065a.626.626 0 0 0-.6.6l-.066 1.29-1.088.702a.634.634 0 0 0-.216.82l.588 1.149-.588 1.15a.632.632 0 0 0 .219.819l1.085.701.065 1.286c.014.33.274.59.6.604l1.29.065.703 1.088c.177.27.53.362.82.216l1.148-.588 1.15.589a.629.629 0 0 0 .82-.22l.701-1.085 1.286-.064a.627.627 0 0 0 .604-.601l.065-1.29 1.088-.703a.633.633 0 0 0 .216-.819"></path></g></svg>
+                                }
+                            </div>
+                            @if (item?.NewMessage?.IsDeleted == false)
+                            {
+                                <span id="message-list-content" data-roomId=" @item?.ConversationId">@item?.NewMessage?.Content</span>
+                            }
+                            else
+                            {
+                                <span id="message-list-content" data-roomId="@item?.ConversationId">Tin nhắn đã thu hồi!</span>
+                            }
+                        </div>
+                        <div>
+                            <div class="list-mess-time">
+                                @if ((DateTime.Now - (item?.NewMessage!.Timestamp!.Value.ToLocalTime() ?? DateTime.Now)).TotalHours < 1)
+                                {
+                                    <div class="album-date">@((int)(DateTime.Now - (item?.NewMessage!.Timestamp!.Value.ToLocalTime() ?? DateTime.Now)).TotalMinutes) phút trước</div>
+                                }
+                                else
+                                {
+                                    <div class="album-date">@((int)(DateTime.Now - (item?.NewMessage!.Timestamp!.Value.ToLocalTime() ?? DateTime.Now)).TotalHours) giờ trước</div>
+                                }
+                                @if (messages.Count > 0)
+                                {
+                                    var countMessageNoRead = 0;
+                                    @foreach (var mess in messages)
+                                    {
+                                        if (mess.ConversationId == item?.ConversationId && !mess.ViewerIds!.Contains(userId!) && mess?.Sender?.Id != userId)
+                                        {
+                                            countMessageNoRead++;
+                                        }
+                                    }
+                                    if (countMessageNoRead > 0)
+                                    {
+                                        <div class="notify-icon-message" id="notify-new-message">@countMessageNoRead</div>
+                                    }
+                                }
+                            </div>
+
+                            <div class="list-mess-icon" onclick="toggleContextMenu()">
+                                <i class="fa-solid fa-ellipsis"></i>
+                                <div class="list-mess_context_menu">
+                                    <ul>
+                                        <li>Bỏ ghim hội thoại</li>
+                                        <li>Chuyển sang mục khác</li>
+                                        <li>Tắt thông báo</li>
+                                        <li>Ẩn trò chuyện</li>
+                                        <li class="text-danger">Xóa hội thoại 1</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                <hr />
+            }
+        }
+    }
+</div>

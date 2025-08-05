@@ -1,0 +1,307 @@
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+@model User
+@{
+
+    List<Post> posts = ViewBag.Posts;
+    List<User> friends = ViewBag.Friends;
+    List<Reels> reels = ViewBag.Reels;
+    var context = HttpContextAccessor.HttpContext;
+    var rootUserId = context?.Session.GetString("UserId");
+}
+<div class="app-chat row gx-0">
+    @await Component.InvokeAsync("HeaderNavbar")
+    <div class="app-container col-11 p-0">
+        <div class="row gx-0">
+            <div class="col-3 section-1">
+                @await Component.InvokeAsync("NavbarSearch")
+                <div class="mt-3 message-list  w-100">
+                    <div class="d-flex px-3">
+                        <a class="me-3">Ưu tiên</a>
+                        <a class="me-3">Khác</a>
+                    </div>
+                    <div class="list-message_item flex-column">
+                        @await Component.InvokeAsync("MessageList")
+                    </div>
+                </div>
+            </div>
+            <div class="col-9">
+                <div class="main-container">
+                    <div id="home-page-story">
+                        <div class="homepage-story-card">
+                            @if (Model?.UrlAnhDaiDien == null)
+                            {
+                                <img class="rounded-3" src="~/images/user-default.jpg" width="100%" height="100%" />
+                            }
+                            else
+                            {
+                                <img class="rounded-3" src="~/UpLoadFile/@Model.UrlAnhDaiDien" width="100%" height="100%" />
+                            }
+                            <button class="home-page-story-icon-add-story border-0 bg-t bg-transparent"><i class="fa-solid fa-circle-plus fs-1 text-primary" data-bs-toggle="modal" data-bs-target="#createReel"></i></button>
+                            @await Html.PartialAsync("Partials/_ModalCreateReel")
+                        </div>
+                        @if (reels != null)
+                        {
+                            foreach (var reel in reels)
+                            {
+                                foreach (var friend in friends)
+                                {
+                                    if (reel?.User?.Id == friend?.Id)
+                                    {
+                                        if (!reel!.ViewerIds!.Contains(Model?.Id!))
+                                        {
+                                            <div class="homepage-story-card with-border-animation" onclick="SendViewReel(this.getAttribute('data-reelId'), this.getAttribute('data-viewerId'))" data-reelId="@reel?.Id" data-viewerId="@Model?.Id" data-bs-toggle="modal" data-bs-target="#modal-view-reel">
+                                                @if (reel?.Image == null)
+                                                {
+                                                    <img class="rounded-3" src="~/images/user-default.jpg" width="100%" height="100%" />
+                                                }
+                                                else
+                                                {
+                                                    <img class="rounded-3" src="~/UpLoadFile/@reel?.Image" width="100%" height="100%" />
+                                                }
+                                                <div class="avatar-mess home-page-story-avatar-child">
+                                                    @if (reel?.User?.UrlAnhDaiDien != null)
+                                                    {
+                                                        <img src="~/UpLoadFile/@reel?.User?.UrlAnhDaiDien" width="100%" height="100%" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <img src="~/images/user-default.jpg" width="100%" height="100%" />
+                                                    }
+                                                </div>
+                                            </div>
+                                            <div class="modal fade" id="modal-view-reel" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h1 class="modal-title fs-5 text-dark" id="exampleModalLabel">Tin của @reel?.User?.HoTen</h1>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <div id="modal-create-reel-main" class="w-100 bg-dark my-2 profile-create-post-img rounded-3">
+                                                                <div id="modal-create-reel-imgUpload">
+                                                                    <img src="~/UpLoadFile/@reel?.Image" width="100%" height="100%" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <div class="text-dark" id="result-view-reel" data-reelId="@reel?.Id">@reel?.ViewerIds.Count lượt xem</div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="homepage-story-card" onclick="SendViewReel(this.getAttribute('data-reelId'), this.getAttribute('data-viewerId'))" data-reelId="@reel?.Id" data-viewerId="@Model?.Id" data-bs-toggle="modal" data-bs-target="#modal-view-reel">
+                                                @if (reel?.Image == null)
+                                                {
+                                                    <img class="rounded-3" src="~/images/user-default.jpg" width="100%" height="100%" />
+                                                }
+                                                else
+                                                {
+                                                    <img class="rounded-3" src="~/UpLoadFile/@reel?.Image" width="100%" height="100%" />
+                                                }
+                                                <div class="avatar-mess home-page-story-avatar-child">
+                                                    @if (reel?.User?.UrlAnhDaiDien != null)
+                                                    {
+                                                        <img src="~/UpLoadFile/@reel?.User?.UrlAnhDaiDien" width="100%" height="100%" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <img src="~/images/user-default.jpg" width="100%" height="100%" />
+                                                    }
+                                                </div>
+                                            </div>
+                                            <div class="modal fade" id="modal-view-reel" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h1 class="modal-title fs-5 text-dark" id="exampleModalLabel">Tin của @reel?.User?.HoTen</h1>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <div id="modal-create-reel-main" class="w-100 bg-dark my-2 profile-create-post-img rounded-3">
+                                                                <div id="modal-create-reel-imgUpload">
+                                                                    <img src="~/UpLoadFile/@reel?.Image" width="100%" height="100%" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            @if (reel?.ViewerIds.Count > 0)
+                                                            {
+                                                                <div class="text-dark" id="result-view-reel" data-reelId="@reel?.Id">@reel?.ViewerIds.Count lượt xem</div>
+                                                            }
+                                                            else
+                                                            {
+                                                                <div class="text-dark" id="result-view-reel" data-reelId="@reel?.Id">0 lượt xem</div>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    </div>
+                    <div class="my-3 home-page-status p-3">
+                        @await Html.PartialAsync("Partials/_PostCreatePartial", Model)
+                    </div>
+                    <div>
+                        @await Component.InvokeAsync("TipAddFriend")
+                    </div>
+                    <div>
+                        @if (posts != null)
+                        {
+                            @foreach (var post in posts)
+                            {
+                                @foreach (var friend in friends)
+                                {
+                                    <!-- chỉ lấy ra các bài post của bạn bè -->
+                                    if ((post?.AuthorId == friend?.Id && post?.IsPublic == 1) || (post?.IsPublic == -1 && post?.AuthorId == rootUserId && post?.AuthorId == friend?.Id))
+                                    {
+                                        <div class="album box">
+                                            <div class="status-main">
+                                                <a asp-action="Profile" asp-controller="User" asp-route-userId="@friend?.Id">
+                                                    @if (friend?.UrlAnhDaiDien != null)
+                                                    {
+                                                        <img src="~/UpLoadFile/@friend?.UrlAnhDaiDien" class="status-img" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <img src="~/images/user-default.jpg" class="status-img" />
+                                                    }
+                                                </a>
+                                                <div class="album-detail">
+                                                    <div class="album-title d-flex">
+                                                        <div class="d-flex">
+                                                            <strong class="px-1">@friend?.HoTen</strong>
+                                                            @if (friend?.Role == "Admin")
+                                                            {
+                                                                <svg viewBox="0 0 12 13" width="16" height="16" fill="#0866ff" title="Tài khoản đã xác minh" class="mt-1 mx-1"><title>Tài khoản đã xác minh</title><g fill-rule="evenodd" transform="translate(-98 -917)"><path d="m106.853 922.354-3.5 3.5a.499.499 0 0 1-.706 0l-1.5-1.5a.5.5 0 1 1 .706-.708l1.147 1.147 3.147-3.147a.5.5 0 1 1 .706.708m3.078 2.295-.589-1.149.588-1.15a.633.633 0 0 0-.219-.82l-1.085-.7-.065-1.287a.627.627 0 0 0-.6-.603l-1.29-.066-.703-1.087a.636.636 0 0 0-.82-.217l-1.148.588-1.15-.588a.631.631 0 0 0-.82.22l-.701 1.085-1.289.065a.626.626 0 0 0-.6.6l-.066 1.29-1.088.702a.634.634 0 0 0-.216.82l.588 1.149-.588 1.15a.632.632 0 0 0 .219.819l1.085.701.065 1.286c.014.33.274.59.6.604l1.29.065.703 1.088c.177.27.53.362.82.216l1.148-.588 1.15.589a.629.629 0 0 0 .82-.22l.701-1.085 1.286-.064a.627.627 0 0 0 .604-.601l.065-1.29 1.088-.703a.633.633 0 0 0 .216-.819"></path></g></svg>
+                                                            }
+                                                        </div>
+                                                        đăng <span class="mx-1">album</span>
+                                                    </div>
+                                                    <div class="d-flex align-items-center">
+                                                        @if ((DateTime.Now - (post?.CreatedAt!.Value.ToLocalTime() ?? DateTime.Now)).TotalHours < 1)
+                                                        {
+                                                            <div class="album-date">@((int)(DateTime.Now - (post?.CreatedAt!.Value.ToLocalTime() ?? DateTime.Now)).TotalMinutes) phút trước</div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="album-date">@((int)(DateTime.Now - (post?.CreatedAt!.Value.ToLocalTime() ?? DateTime.Now)).TotalHours) giờ trước</div>
+                                                        }
+                                                        <span class="mx-2">
+                                                            @if (post?.IsPublic == 1)
+                                                            {
+                                                                <i class="fa-solid fa-user-group"></i>
+                                                            }
+                                                            else
+                                                            {
+                                                                <i class="fa-solid fa-shield"></i>
+                                                            }
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                @if (post?.AuthorId == rootUserId)
+                                                {
+                                                    <div class="dropdown">
+                                                        <button class="intro-menu" role="button" data-bs-toggle="dropdown" aria-expanded="false"></button>
+                                                        <ul class="dropdown-menu">
+                                                            <li>
+                                                                <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalUpdatePost">Chỉnh sửa bài viết</a>
+                                                            </li>
+                                                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalUpdatePost">Chế độ bài viết</a></li>
+                                                            <li><a class="dropdown-item text-danger" onclick="RemovePostById(this.getAttribute('data-postId'))" data-postId="@post?.Id">Xóa bài viết</a></li>
+                                                        </ul>
+                                                    </div>
+                                                    @await Html.PartialAsync("Partials/_PostUpdatePartial", post)
+                                                }
+                                            </div>
+                                            <div class="album-content">
+                                                @post?.Title
+                                                @if (post!.UrlImage!.Count == 1)
+                                                {
+                                                    @foreach (var j in post?.UrlImage!)
+                                                    {
+                                                        <div class="album-photos">
+                                                            <img src="~/UpLoadFile/@j" alt="Image" class="album-photo" width="100%" height="100%" />
+                                                        </div>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    @if (@post?.UrlImage.Count > 1)
+                                                    {
+                                                        <div class="album-photos">
+                                                            <div class="row">
+                                                                @foreach (var j in post?.UrlImage!)
+                                                                {
+                                                                    <div class="col-4">
+                                                                        <img src="~/UpLoadFile/@j" alt="" class="album-photo" width="100%" height="100%" />
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    }
+
+                                                }
+                                            </div>
+                                            <div class="album-actions">
+                                                <a class="album-action btn-likepost" onclick="CreatePostLike(this.getAttribute('data-postId'))" data-postId="@post?.Id">
+                                                    @if (post?.Likes?.Count <= 0)
+                                                    {
+                                                        <svg id="profile-btn-tym" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                                            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                                                        </svg>
+                                                    }
+                                                    else
+                                                    {
+                                                        bool isLike = false;
+                                                        @foreach (var j in post?.Likes!)
+                                                        {
+                                                            if (j.UserId == rootUserId)
+                                                            {
+                                                                isLike = true;
+                                                            }
+                                                        }
+                                                        <svg id="profile-btn-tym" stroke="@(isLike ? "red" : "currentColor")" fill="none" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                                            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                                                        </svg>
+                                                    }
+                                                    <div id="result-count-like">@post?.Likes?.Count</div>
+                                                </a>
+
+                                                <a onclick="CommentPost(this.getAttribute('data-postId'), this.getAttribute('data-userId'))" data-postId="@post?.Id" data-userId="@post?.AuthorId" id="openModal" class="album-action" data-bs-target="#modalPostComment">
+                                                    <svg stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1" viewBox="0 0 24 24">
+                                                        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                                                    </svg>
+                                                    <div id="result-count-comment" data-postId="@post?.Id">@post?.Comments!.Count</div>
+                                                </a>
+                                                <a href="#" class="album-action">
+                                                    <svg stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1" viewBox="0 0 24 24">
+                                                        <path d="M17 1l4 4-4 4" />
+                                                        <path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4" />
+                                                        <path d="M21 13v2a4 4 0 01-4 4H3" />
+                                                    </svg>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                                
+                            }
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="result-Modal-commentPost"></div>
+

@@ -1,0 +1,73 @@
+﻿@model UserOrGroupChatViewModel
+@{
+    var members = Model.Group?.Members;
+    var friends = ViewBag.Friends;
+}
+<div class="modal fade " id="modalUpdateGroup" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5 text-dark" id="staticBackdropLabel">Chỉnh sửa nhóm</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" asp-controller="DanhBa" asp-action="UpdateGroup" asp-route-groupId="@Model?.Id" enctype="multipart/form-data">
+                <div class="d-flex align-items-center px-3 px-2 flex-grow-1 w-100">
+                    <div class="">
+                        <div class="avatar-upload">
+                            <div class="avatar-edit">
+                                <input type="file" id="group-update-image" name="UrlAvatarGroup" />
+                                <label for="group-update-image"></label>
+                            </div>
+                            <div class="avatar-preview">
+                                <div id="group-update-imagePreview" style="background-image: url(http://i.pravatar.cc/500?img=7);">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-100">
+                        <input class="border-0 p-3 form-control d-flex" placeholder="Nhập tên nhóm" name="GroupName" value="@Model.Group?.GroupName" />
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="text-dark pb-1">Thêm bạn vào nhóm</div>
+                    <div class="">
+                        <ul class="">
+                            @if (friends?.Count > 0)
+                            {
+                                @foreach (var friend in friends)
+                                {
+                                    @if(!(members!.Any(m => m.Member?.Id == friend.Id)))
+                                    {
+                                        <li>
+                                        <a class="d-flex align-items-center px-3 py-1">
+                                            <input type="checkbox" value="@friend?.Id" id="create-model-checkbox" name="MembersId" />
+                                            <div class="avatar-mess mx-3">
+                                                    @if (friend?.UrlAnhDaiDien != null)
+                                                    {
+                                                        <img src="~/UpLoadFile/@friend?.UrlAnhDaiDien" width="100%" height="100%" />
+                                                    }else
+                                                    {
+                                                        <img src="~/images/user-default.jpg" width="100%" height="100%" />
+                                                    }
+                                                </div>
+                                            <div>@friend?.HoTen</div>
+                                        </a>
+                                    </li>
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                <li>Không có bạn bè!</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Cập nhật nhóm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+﻿@model RequestAndInvitationFriendForm 
+
+<div class="friend-tools w-100">
+    <ul>
+        <li>
+            <a asp-controller="DanhBa" asp-action="Friend" class="d-block p-3">
+                <i class="fa-solid fa-user-group fs-5 mx-2"></i>
+                <span>Danh sách bạn bè</span>
+            </a>
+        </li>
+        <li>
+            <a asp-controller="DanhBa" asp-action="Group" class="d-block p-3">
+                <i class="fa-solid fa-users fs-5 mx-2"></i>
+                <span>Danh sách nhóm</span>
+            </a>
+        </li>
+        <li>
+            <a asp-controller="DanhBa" asp-action="LoiMoiKetBan" class="d-flex p-3">
+                <i class="fa-solid fa-envelope fs-5 mx-2"></i>
+               <div class="d-flex justify-content-between">
+                    <span> Lời mời kết bạn</span>
+                    @if(Model.InvitationFriends?.Count > 0)
+                    {
+                        <span class="mx-3 danhba-tool-request-addfriend float-end">@Model.InvitationFriends?.Count</span>
+                    }
+                </div>
+            </a>
+        </li>
+    </ul>
+</div>

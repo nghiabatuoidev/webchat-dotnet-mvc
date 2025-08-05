@@ -1,0 +1,82 @@
+﻿@model User
+@{
+    List<Post> postsOfUsers = ViewBag.PostsOfUsers;
+    List<User> friends = ViewBag.Friends;
+
+}
+<div class="modal fade" id="notificationUser" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5 text-dark" id="exampleModalLabel">Thông báo mới nhất</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="notify-user-action" data-userId="@Model.Id">
+                @if (postsOfUsers != null)
+                {
+                    foreach (var postOfUser in postsOfUsers)
+                    {
+                        foreach (var friend in friends)
+                        {
+                            if (postOfUser!.Likes!.Any(c => c?.UserId == friend?.Id) && postOfUser.Likes!.Any(like => like?.CreatedAt?.Date == DateTime.Today))
+                            {
+                                <a class="d-flex align-items-center" id="notify-post-user-like" data-postId="@postOfUser?.Id">
+                                    <div class="avatar-mess">
+                                        @if (friend?.UrlAnhDaiDien == null)
+                                        {
+                                            <img src="~/images/user-default.jpg" width="100%" height="100%"  />
+                                        }
+                                        else
+                                        {
+                                            <img src="~/UpLoadFile/@friend?.UrlAnhDaiDien" width="100%" height="100%" />
+                                        }
+                                    </div>
+                                    <div class="px-3 row w-100">
+                                        <div class="col-9 float-start d-flex align-items-center float-start">
+                                            <span class="fw-bold fs-5 text-dark m-1">@friend?.HoTen</span> Vừa like bài viết của bạn!
+                                        </div>
+                                        <div class="col-3">
+                                            <div class="list-mess-time">
+                                                <div class="album-date">Hôm nay</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <hr />
+                            }
+                            if (postOfUser!.Comments!.Any(c => c.User?.Id == friend?.Id) && postOfUser.Likes!.Any(like => like?.CreatedAt?.Date == DateTime.Today))
+                            {
+                                <a class="d-flex align-items-center" id="notify-post-user-comment" data-postId="@postOfUser?.Id">
+                                    <div class="avatar-mess">
+                                        @if (friend?.UrlAnhDaiDien == null)
+                                        {
+                                            <img src="~/images/user-default.jpg" width="100%" height="100%" />
+                                        }
+                                        else
+                                        {
+                                            <img src="~/UpLoadFile/@friend?.UrlAnhDaiDien" width="100%" height="100%" />
+                                        }
+                                    </div>
+                                    <div class="px-3 row w-100">
+                                        <div class="col-9 float-start d-flex align-items-center float-start">
+                                            <span class="fw-bold fs-5 text-dark m-1">@friend?.HoTen</span> Vừa bình luận bài viết của bạn!
+                                        </div>
+                                        <div class="col-3">
+                                            <div class="list-mess-time">
+                                                <div class="album-date">Hôm nay</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <hr />
+                            }
+                        }
+                    }
+                }
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+            </div>
+        </div>
+    </div>
+</div>

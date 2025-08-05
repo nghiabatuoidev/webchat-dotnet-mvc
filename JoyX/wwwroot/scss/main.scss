@@ -1,0 +1,150 @@
+﻿@import "home.scss";
+@import "chat.scss";
+@import "heder-navbar.scss";
+@import "friend.scss";
+@import "navbarSearch.scss";
+@import "profile.scss";
+@import "home-page.scss";
+@import "modal-custom.scss";
+@import "modal-post-comment.scss";
+
+
+:root {
+    --color-primary: #0a0a0a;
+    --color-text: #c4c3ca;
+    --bg-dark: #1c1917;
+    --color-dark: #262626;
+    --bg-light: white;
+    --color-light: #f8fafc;
+    --bg-hover: #64748b;
+    --bg-primary: #171717;
+}
+
+* {
+    font-size: 14px;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    color: var(--color-text);
+    transition: .10s ease-in-out;
+}
+body {
+    // tắt tính năng cuộn trang khi đặt 100
+    overflow: hidden;
+    .modal-backdrop {
+        z-index:0;
+    }
+}
+a {
+    color: var(--color-text); /* Màu chữ cho link thông thường */
+    text-decoration: none; /* Loại bỏ gạch chân cho link thông thường */
+    font-weight: normal; /* Độ dày của chữ cho link thông thường */
+}
+
+ul,li{
+    list-style-type: none;
+    padding: 0;
+}
+
+.app-container {
+    background-color: var(--color-primary);
+    background-image: url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/1462889/pat.svg');
+}
+hr {
+    margin : 0;
+    padding: 0;
+}
+
+.notify-icon-message {
+    color: red;
+    background-color: red;
+    color: white;
+    font-weight: 900;
+    border-radius: 50%;
+    font-size: 10px;
+    width: 18px;
+    height: 18px;
+    float: right;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+//
+.homepage-story-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.with-border-animation::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    animation: borderAnimation 4s linear infinite;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.7);
+}
+
+.with-border-animation::before {
+    border-top: 3px solid transparent;
+    border-right: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    border-left: 3px solid transparent;
+}
+
+@keyframes borderAnimation {
+    0% {
+        border-top-color: transparent;
+        border-right-color: transparent;
+        border-bottom-color: transparent;
+        border-left-color: transparent;
+    }
+
+    25% {
+        border-top-color: #1d4ed8; /* Màu xanh blue */
+        border-right-color: transparent;
+        border-bottom-color: transparent;
+        border-left-color: transparent;
+    }
+
+    50% {
+        border-top-color: transparent;
+        border-right-color: #1d4ed8;
+        border-bottom-color: transparent;
+        border-left-color: transparent;
+    }
+
+    75% {
+        border-top-color: transparent;
+        border-right-color: transparent;
+        border-bottom-color: #1d4ed8;
+        border-left-color: transparent;
+    }
+
+    100% {
+        border-top-color: transparent;
+        border-right-color: transparent;
+        border-bottom-color: transparent;
+        border-left-color: #1d4ed8;
+    }
+}
+
+
+//
+.danhba-tool-request-addfriend {
+    color: red;
+    background-color: red;
+    color: white;
+    font-weight: 900;
+    border-radius: 50%;
+    font-size: 10px;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+//

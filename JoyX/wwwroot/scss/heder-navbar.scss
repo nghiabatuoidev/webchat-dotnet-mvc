@@ -1,0 +1,204 @@
+﻿.sidebar-left {
+    border-right: 1px solid white;
+    overflow: visible;
+    height: 100vh;
+
+    .sidebar-left_avatar {
+        width: 60px;
+        height: 60px;
+        background-color: white;
+        border-radius: 50%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sidebar-left_item {
+        &:hover {
+            opacity: 0.6;
+        }
+    }
+}
+//infor user và update infor user
+.InfoUser {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 350px;
+    background-color: var(--bg-light);
+    z-index: 50;
+    border-radius: 5px;
+
+    .InforUser-Img_Bg {
+        height: 150px;
+        width: 100%;
+        position: relative;
+    }
+
+    .InforUser-Img {
+        position: absolute;
+        bottom: -25%;
+        right: 0;
+        left: 0;
+    }
+
+    #btn-close_info_user {
+        cursor: pointer;
+
+        &:hover {
+            color: red;
+        }
+    }
+
+    .avatar-info_user {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        overflow: hidden;
+    }
+}
+
+//
+.infoUser-update {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    background-color: var(--bg-light);
+    z-index: 50;
+    border-radius: 5px;
+
+    .inforUser-update-img_bg {
+        height: 150px;
+        width: 100%;
+        position: relative;
+
+        #input-avatar-bg {
+            position: absolute;
+            left: 90%;
+            top: 90%;
+            background-color: gray;
+            padding: 5px;
+            border-radius: 50%;
+            justify-content: center;
+            align-items: center;
+
+
+            i {
+                font-size: 20px;
+                cursor: pointer;
+            }
+        }
+    }
+
+    .avatar-info_user {
+        background-color: white;
+        position: relative;
+    }
+
+    .inforUser-update_img {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: transparent;
+
+        img {
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            position: relative;
+        }
+
+        div {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background-color: red;
+            padding: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background-color: gray;
+
+
+            i {
+                font-size: 18px;
+                cursor: pointer;
+            }
+        }
+    }
+
+    #btn-close_info_user_update {
+        cursor: pointer;
+
+        &:hover {
+            color: red;
+        }
+    }
+}
+
+#infoUser-update_name {
+    p {
+        font-size: 12px;
+    }
+}
+
+.notify-icon {
+    position: relative;
+
+    #notify-icon-message-value {
+        position: absolute;
+        top: -30%;
+        right: -30%;
+        color: red;
+        background-color: red;
+        color: white;
+        font-weight: 900;
+        border-radius: 50%;
+        font-size: 10px;
+        width: 18px;
+        height: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #notify-icon-danhba-value {
+        position: absolute;
+        top: -30%;
+        right: -30%;
+        color: red;
+        background-color: red;
+        color: white;
+        font-weight: 900;
+        border-radius: 50%;
+        font-size: 10px;
+        width: 18px;
+        height: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #notify-icon-baiviet-value {
+        position: absolute;
+        top: -30%;
+        right: -30%;
+        color: red;
+        background-color: red;
+        color: white;
+        font-weight: 900;
+        border-radius: 50%;
+        font-size: 10px;
+        width: 18px;
+        height: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+

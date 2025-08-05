@@ -1,0 +1,98 @@
+﻿@model LoginForm
+
+<a href="" class="logo" target="_blank">
+    <img src="~/logo.svg" alt="logo">
+</a>
+<div class="home">
+    <div class="">
+        <div class="row full-height justify-content-center">
+            <div class="col-12 text-center align-self-center py-5">
+                <div class="section pb-5 pt-5 pt-sm-2 text-center">
+                    <h6 class="mb-0 pb-3"><label for="reg-log"><span>Đăng nhập</span> </label><label for="reg-log"><span>Đăng ký</span></label></h6>
+                    <input class="checkbox" type="checkbox" id="reg-log" name="reg-log" />
+                    <label for="reg-log"></label>
+                    <div class="card-3d-wrap mx-auto">
+                        <div class="card-3d-wrapper">
+                            <div class="card-front">
+                                <div class="center-wrap">
+                                    <div class="section text-center">
+                                        <form method="post" asp-controller="Account" asp-action="Login">
+                                            <h4 class="mb-4 pb-3">Đăng nhập</h4>
+                                            
+                                            <div class="form-group">
+                                                <input type="text" name="PhoneNumber" class="form-style" placeholder="Số điện thoại của bạn" id="phoneNumBer" autocomplete="off">
+                                                <i class="input-icon uil uil-at"></i>
+                                                @if (ViewBag.LoginPhone != null)
+                                                {
+                                                    <div class="text-danger">@ViewBag.LoginPhone</div>
+                                                }
+                                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group mt-2">
+                                                <input type="password" name="Password" class="form-style" placeholder="Mật khẩu của bạn" id="password" autocomplete="off">
+                                                <i class="input-icon uil uil-at"></i>
+                                                @if (ViewBag.LoginPassword != null)
+                                                {
+                                                    <div class="text-danger">@ViewBag.LoginPassword</div>
+                                                }
+                                                <span asp-validation-for="Password" class="text-danger"></span>
+                                            </div>
+                                            @* <input type="hidden" name="Captcha" id="Captcha"/> *@
+                                            @* <br /> *@
+                                            @* <div id="login_recaptcha"></div> *@
+                                            @* @if (ViewBag.recaptchaFail != null) *@
+                                            @* { *@
+                                            @*     <div class="text-danger">@ViewBag.recaptchaFail</div> *@
+                                            @* } *@
+                                          
+                                            <button type="submit" class="btn-login mt-4">Đăng nhập</button>
+                                            <p class="mb-0 mt-4 text-center"><a href="#0" class="link">Quên mật khẩu?</a></p>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-back">
+                                <div class="center-wrap">
+                                    <div class="section text-center">
+                                        <form method="post" asp-controller="Account" asp-action="Register">
+                                            <h4 class="mb-4 pb-3">Đăng ký</h4>
+                                            <div class="form-group">
+                                                <input type="text" name="PhoneNumber" class="form-style" placeholder="Số điện thoại của bạn" id="phoneNumber" autocomplete="off">
+                                                <i class="input-icon uil uil-user"></i>
+                                            </div>
+                                            <div class="form-group mt-2">
+                                                <input type="password" name="Password" class="form-style" placeholder="Mật khẩu của bạn" id="password" autocomplete="off">
+                                                <i class="input-icon uil uil-at"></i>
+                                            </div>
+                                            <div class="form-group mt-2">
+                                                <input type="password" name="PasswordAgain" class="form-style" placeholder="Mật khẩu của bạn một lần nữa" id="PasswordAgain" autocomplete="off">
+                                                <i class="input-icon uil uil-lock-alt"></i>
+                                            </div>
+                                            <button type="submit" class="btn-login mt-4">Đăng ký</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+@* <script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit" *@
+@*         async defer> *@
+@* </script> *@
+@* <script type="text/javascript"> *@
+@*     var onloadCallback = function () { *@
+@*         grecaptcha.render('login_recaptcha', { *@
+@*             'sitekey': '6Lc9ApAqAAAAAAnz38gSGM0XnEaBFJrvxsDbcQL5', *@
+@*             'callback': function (response) { *@
+@*                 $('#Captcha').val(response); *@
+@*             } *@
+@*         }); *@
+@*     }; *@
+@* </script> *@

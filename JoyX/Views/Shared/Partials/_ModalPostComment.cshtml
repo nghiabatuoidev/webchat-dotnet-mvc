@@ -1,0 +1,259 @@
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+@model User
+@{
+    Post post = ViewBag.Post;
+    var context = HttpContextAccessor.HttpContext;
+    var rootUserId = context?.Session.GetString("UserId");
+}
+<div id="customModal" class="custom-modal modal-post-comment-container">
+    <div class="custom-modal-header p-3">
+        <h4 class="text-dark">Bình Luận về bài viết của @Model?.HoTen</h4>
+        <div onclick="CloseCustomModal()" class="close mx-2 duma text-dark" id="closeModal">&times;</div>
+    </div>
+    <div class="custom-modal-content">
+        @if (post != null)
+        {
+            <div class="album box">
+                <div class="status-main">
+                    @if (Model?.UrlAnhDaiDien != null)
+                    {
+                        <img src="~/UpLoadFile/@Model?.UrlAnhDaiDien" class="status-img" />
+                    }
+                    else
+                    {
+                        <img src="~/images/user-default.jpg" class="status-img" />
+                    }
+                    <div class="album-detail">
+                        <div class="album-title"><strong>@Model?.HoTen</strong> đăng <span>album</span> </div>
+                        <div class="album-date">@((int)(DateTime.Now - (post?.CreatedAt ?? DateTime.Now)).TotalHours) giờ trước</div>
+                    </div>
+                </div>
+                <div class="album-content">
+                    @post?.Title
+                    <div class="album-photos">
+                        @if (post?.UrlImage!.Count == 1)
+                        {
+                            @foreach (var j in post?.UrlImage!)
+                            {
+                                @if (j != null)
+                                {
+                                    <img src="~/UpLoadFile/@j" alt="Image" class="album-photo" width="100%" height="100%" />
+                                }
+                                else
+                                {
+                                    <img src="~/images/user-default.jpg" alt="Image" class="album-photo" width="100%" height="100%" />
+                                }
+                            }
+                        }
+                        else
+                        {
+                            <div class="row">
+                                @foreach (var j in post?.UrlImage!)
+                                {
+                                    <div class="col-4">
+                                        @if (j != null)
+                                        {
+                                            <img src="~/UpLoadFile/@j" alt="Image" class="album-photo" width="100%" height="100%" />
+                                        }
+                                        else
+                                        {
+                                            <img src="~/images/user-default.jpg" alt="Image" class="album-photo" width="100%" height="100%" />
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="album-actions">
+                    <a class="album-action btn-likepost" onclick="CreatePostLike(this.getAttribute('data-postId'))" data-postId="@post?.Id">
+                        @if (post?.Likes?.Count <= 0)
+                        {
+                            <svg id="profile-btn-tym" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                            </svg>
+                        }
+                        else
+                        {
+                            bool isLike = false;
+                            @foreach (var j in post?.Likes!)
+                            {
+                                @if (j.UserId == rootUserId)
+                                {
+                                    isLike = true;
+                                }
+                            }
+                            <svg id="profile-btn-tym" stroke="@(isLike ? "red" : "currentColor")" fill="none" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+                            </svg>
+                        }
+                        <div id="result-count-like">@post?.Likes?.Count</div>
+                    </a>
+
+                    <a onclick="CommentPost(this.getAttribute('data-postId'), this.getAttribute('data-userId'))" data-postId="@post?.Id" data-userId="@post?.AuthorId" id="openModal" class="album-action" data-bs-target="#modalPostComment">
+
+                        <svg stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1" viewBox="0 0 24 24">
+                            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                        </svg>
+                        <div id="result-count-comment" data-postId="@post?.Id">@post?.Comments!.Count</div>
+                    </a>
+                    <a href="#" class="album-action">
+                        <svg stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1" viewBox="0 0 24 24">
+                            <path d="M17 1l4 4-4 4" />
+                            <path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4" />
+                            <path d="M21 13v2a4 4 0 01-4 4H3" />
+                        </svg>
+
+                    </a>
+                </div>
+                <hr />
+                <div id="modal-post-comment" class="w-100">
+                    @if (post?.Comments?.Count > 0)
+                    {
+                        @foreach (var comment in post.Comments)
+                        {
+                            <div id="modal-post-comment-item" class="d-flex p-3" data-commentId="@comment?.Id">
+                                <div class="avatar-mess">
+                                    @if (comment?.User?.UrlAnhDaiDien != null)
+                                    {
+                                        <img src="~/UpLoadFile/@comment?.User?.UrlAnhDaiDien" width="100%" height="100%" />
+                                    }
+                                    else
+                                    {
+                                        <img src="~/images/user-default.jpg" alt="Image" class="album-photo" width="100%" height="100%" />
+                                    }
+                                </div>
+                                <div class="mx-3 w-100">
+                                    <div id="modal-post-comment-user-name" class="fw-bold">@comment?.User?.HoTen</div>
+                                    <div class="d-flex">
+                                        <div> @comment?.Content</div>
+                                        <div class="mx-2">
+                                            @if ((DateTime.Now - (comment?.CreatedAt!.Value.ToLocalTime() ?? DateTime.Now)).TotalHours < 1)
+                                            {
+                                                <div class="album-date">@((int)(DateTime.Now - (comment?.CreatedAt!.Value.ToLocalTime() ?? DateTime.Now)).TotalMinutes) phút trước</div>
+                                            }
+                                            else
+                                            {
+                                                <div class="album-date">@((int)(DateTime.Now - (comment?.CreatedAt!.Value.ToLocalTime() ?? DateTime.Now)).TotalHours) giờ trước</div>
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="d-flex my-1">
+                                        <div class="">Thích</div>
+                                        <div class="mx-1 ">Ẩn</div>
+                                        <div onclick="OpenFormReplyComment(this)" id="modal-post-comment-btn-phanhoi" class="d-flex flex-column w-100">
+                                            <div>Phản hồi</div>
+                                            <div id="post-comment-form-input" class="p-2 w-100 rounded-3 d-none">
+                                                <div>Trả lời: <span class="text-danger">@comment?.User?.HoTen</span></div>
+                                                <textarea id="input-post-comment-reply" placeholder="Viết bình luận..." class="w-100 text-dark" name="Comments"></textarea>
+                                                <div class="float-end py-2">
+                                                    <button id="btn-close-comment-reply" class="btn btn-danger">Hủy</button>
+                                                    <button onclick="CreatePostCommentReply(this.getAttribute('data-postId'), this.getAttribute('data-commentId'))" data-commentId="@comment?.Id" data-postId="@post?.Id" class="btn btn-primary">Đăng</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="modal-post-comment-item-reply" data-commentId="@comment?.Id">
+                                        @foreach (var commentReply in comment?.ReplyComments!)
+                                        {
+                                            <div id="modal-post-comment-item" class="d-flex p-3" data-commentReplyId="@commentReply?.Id">
+                                                <div class="avatar-mess">
+                                                    @if (commentReply?.User?.UrlAnhDaiDien != null)
+                                                    {
+                                                        <img src="~/UpLoadFile/@commentReply?.User?.UrlAnhDaiDien" width="100%" height="100%" />
+
+                                                    }
+                                                    else
+                                                    {
+                                                        <img src="~/images/user-default.jpg" alt="Image" class="album-photo" width="100%" height="100%" />
+                                                    }
+                                                </div>
+                                                <div class="mx-3 w-100">
+                                                    <div class="fw-bold">@commentReply?.User?.HoTen</div>
+                                                    <div class="d-flex">
+                                                        <div>
+                                                            <div>
+                                                                Trả lời @commentReply?.Comment?.User?.HoTen <span>@commentReply?.Comment?.Content</span>
+                                                            </div>
+                                                            <div> @commentReply?.Content</div>
+                                                        </div>
+                                                        <div class="mx-2">
+                                                            @if ((DateTime.Now - (commentReply?.CreatedAt!.Value.ToLocalTime() ?? DateTime.Now)).TotalHours < 1)
+                                                            {
+                                                                <div class="album-date">@((int)(DateTime.Now - (commentReply?.CreatedAt!.Value.ToLocalTime() ?? DateTime.Now)).TotalMinutes) phút trước</div>
+                                                            }
+                                                            else
+                                                            {
+                                                                <div class="album-date">@((int)(DateTime.Now - (commentReply?.CreatedAt!.Value.ToLocalTime() ?? DateTime.Now)).TotalHours) giờ trước</div>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                    <div class="d-flex my-1">
+                                                        <div class="">Thích</div>
+                                                        <div class="mx-1 ">Ẩn</div>
+                                                        <div id="modal-post-comment-btn-phanhoi" class="d-flex flex-column w-100">
+                                                            <div>Phản hồi</div>
+                                                            <div id="post-comment-form-input" class="p-2 w-100 rounded-3 d-none">
+                                                                <div>Trả lời: <span class="text-danger">@commentReply?.User?.HoTen</span></div>
+                                                                <textarea id="input-post-comment-reply" placeholder="Viết bình luận..." class="w-100 text-dark" name="Comments"></textarea>
+                                                                <div class="float-end py-2">
+                                                                    <button id="btn-close-comment-reply" class="btn btn-danger">Hủy</button>
+                                                                    <button onclick="CreatePostCommentReply(this.getAttribute('data-postId'), this.getAttribute('data-commentId'), this.getAttribute('data-commentReplyId'))" data-commentReplyId="@commentReply?.Id" data-commentId="@comment?.Id" data-postId="@post?.Id" class="btn btn-primary">Đăng</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-message-tool px-3">
+                                                    @if (commentReply?.User?.Id == rootUserId || post?.AuthorId == rootUserId)
+                                                    {
+                                                        <div class="dropdown">
+                                                            <a class="btn btn-secondary bg-transparent border-0" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                <i class="fa-solid fa-ellipsis"></i>
+                                                            </a>
+
+                                                            <ul class="dropdown-menu">
+                                                                <li><a class="dropdown-item text-danger" href="#" onclick="SendRemoveCommentReplyById(this.getAttribute('data-postId'), this.getAttribute('data-commentId'),this.getAttribute('data-commentReplyId'))" data-postId="@post?.Id" data-commentId="@comment?.Id" data-commentReplyId="@commentReply?.Id">Xóa</a></li>
+                                                            </ul>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="modal-message-tool px-3">
+                                    @if (comment?.User?.Id == rootUserId || post?.AuthorId == rootUserId)
+                                    {
+                                        <div class="dropdown">
+                                            <a class="btn btn-secondary bg-transparent border-0" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="fa-solid fa-ellipsis"></i>
+                                            </a>
+
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item text-danger" href="#" onclick="SendRemoveCommentById(this.getAttribute('data-commentId'))" data-commentId="@comment?.Id">Xóa</a></li>
+                                            </ul>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        }
+    </div>
+    <div class="p-2 w-100 rounded-3">
+        <textarea id="input-post-comment" placeholder="Viết bình luận..." class="w-100 text-dark" name="Comments"></textarea>
+        <div class="float-end py-2  ">
+            <button onclick="CloseCustomModal()" class="btn btn-danger">Hủy</button>
+            <button onclick="CreatePostComment(this.getAttribute('data-postId'))" data-postId="@post?.Id" class="btn btn-primary">Đăng</button>
+        </div>
+    </div>
+</div>
+
+
+<script src="~/js/modal-custom.js" asp-append-version="true"></script>
+<script src="~/js/modal-post-comment.js" asp-append-version="true"></script>
+
+
